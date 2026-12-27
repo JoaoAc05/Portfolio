@@ -44,7 +44,7 @@ export interface ProfessionalExperience {
 export interface Technology {
   id: string;
   name: string;
-  category: "backend" | "database" | "api" | "devops" | "tools";
+  category: "backend" | "database" | "api" | "tools";
   icon?: string;
 }
 
@@ -239,12 +239,6 @@ export const technologiesData: Technology[] = [
     category: "backend",
     icon: "🚀",
   },
-  //   {
-  //     id: "tech-004",
-  //     name: "FastAPI",
-  //     category: "backend",
-  //     icon: "⚡",
-  //   },
 
   // Database
   {
@@ -265,12 +259,6 @@ export const technologiesData: Technology[] = [
     category: "database",
     icon: "💾",
   },
-  //   {
-  //     id: "tech-008",
-  //     name: "Elasticsearch",
-  //     category: "database",
-  //     icon: "🔍",
-  //   },
 
   // APIs
   {
@@ -279,63 +267,31 @@ export const technologiesData: Technology[] = [
     category: "api",
     icon: "🔗",
   },
-  //   {
-  //     id: "tech-010",
-  //     name: "GraphQL",
-  //     category: "api",
-  //     icon: "📊",
-  //   },
-  //   {
-  //     id: "tech-011",
-  //     name: "gRPC",
-  //     category: "api",
-  //     icon: "📡",
-  //   },
-
-  // DevOps
-  {
-    id: "tech-012",
-    name: "Docker",
-    category: "devops",
-    icon: "🐳",
-  },
-  {
-    id: "tech-013",
-    name: "Kubernetes",
-    category: "devops",
-    icon: "☸️",
-  },
-  {
-    id: "tech-014",
-    name: "AWS",
-    category: "devops",
-    icon: "☁️",
-  },
-  {
-    id: "tech-015",
-    name: "CI/CD (GitHub Actions)",
-    category: "devops",
-    icon: "⚙️",
-  },
 
   // Tools
   {
-    id: "tech-016",
+    id: "tech-008",
     name: "Prisma",
     category: "tools",
     icon: "🔧",
   },
   {
-    id: "tech-017",
+    id: "tech-009",
     name: "Git",
     category: "tools",
     icon: "📦",
   },
   {
-    id: "tech-018",
+    id: "tech-010",
     name: "Swagger",
     category: "tools",
     icon: "📊",
+  },
+  {
+    id: "tech-011",
+    name: "N8N",
+    category: "tools",
+    icon: "⚙️",
   },
 ];
 
