@@ -1,0 +1,8 @@
+dist
+node_modules
+.git
+*.min.js
+*.min.css
+
+.prerender
+pnpm-lock.yaml
