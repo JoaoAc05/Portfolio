@@ -99,7 +99,7 @@ export default function Home({ locale }: { locale: Locale }) {
         </div>
         <div className="hero-portrait">
           <img
-            src={asset("images/profile.png")}
+            src={asset("images/profile.webpg")}
             alt="João Alves Cordeiro"
             width="1000"
             height="1000"
