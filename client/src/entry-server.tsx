@@ -43,7 +43,7 @@ export function metadata(route: RouteInfo) {
       "Portfolio of João Alves Cordeiro: software development, backend, innovation, process improvement and applied education.",
       "Portfólio de João Alves Cordeiro: desenvolvimento de software, backend, inovação, melhoria de processos e educação aplicada."
     ),
-    image: "images/profile.png",
+    image: "images/profile.webp",
   };
   const names = {
     projects: tr(l, "Projects", "Projetos"),
