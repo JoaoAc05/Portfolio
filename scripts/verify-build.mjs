@@ -45,6 +45,11 @@ for (const page of pages) {
       Boolean(report),
       url
     );
+    assert.equal(
+      html.includes('class="pagespeed-table pagespeed-comparison-table"'),
+      Boolean(report?.previousScores?.length),
+      "Historical comparison visibility: " + url
+    );
     if (report) {
       assert(html.includes("Google PageSpeed Insights"), url);
       assert(
@@ -82,6 +87,40 @@ for (const page of pages) {
           );
         }
       }
+
+      // Verify the historical baseline, current scores and point changes.
+      for (const previous of report.previousScores ?? []) {
+        const { metric, device, score } = previous;
+        const row = html.match(
+          new RegExp(
+            `<tr data-comparison-metric="${metric}" data-comparison-device="${device}">[\\s\\S]*?</tr>`
+          )
+        )?.[0];
+        assert(row, "Missing historical comparison: " + url);
+        assert(
+          row.includes(`data-comparison-value="before">${score}</td>`),
+          url
+        );
+        const latest =
+          device === "unspecified"
+            ? report.mobile[metric] === report.desktop[metric]
+              ? report.mobile[metric]
+              : null
+            : report[device][metric];
+        if (latest !== null) {
+          const change = latest - score;
+          const expectedChange = change > 0 ? `+${change}` : String(change);
+          assert(
+            row.includes(
+              `data-comparison-value="after"><strong>${latest}</strong>`
+            ),
+            url
+          );
+          assert(row.includes(`>${expectedChange}</strong></td>`), url);
+        } else {
+          assert(row.includes("—"), "Uncomparable baseline: " + url);
+        }
+      }
     }
   }
 
@@ -100,5 +139,5 @@ await access(resolve(out, ".nojekyll"));
 console.log(
   "Verified " +
     pages.length +
-    " localized pages, metadata, internal links, sitemap, localized footer and PageSpeed reports."
+    " localized pages, metadata, internal links, sitemap, localized footer, PageSpeed reports and historical comparisons."
 );

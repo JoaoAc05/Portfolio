@@ -44,7 +44,7 @@ export interface ProfessionalExperience {
 export interface Technology {
   id: string;
   name: string;
-  category: "backend" | "database" | "api" | "tools";
+  category: "backend" | "database" | "api" | "devops" | "tools";
   icon?: string;
 }
 
@@ -65,11 +65,26 @@ export interface PageSpeedDeviceScores {
   };
 }
 
+export type PageSpeedNumericMetric = Exclude<
+  keyof PageSpeedDeviceScores,
+  "agenticNavigation"
+>;
+
+/** A recorded score from the previous version of an existing website. */
+export interface PageSpeedPreviousScore {
+  metric: PageSpeedNumericMetric;
+  /** Preserve an unknown device profile rather than inferring one. */
+  device: "mobile" | "desktop" | "unspecified";
+  score: number;
+}
+
 export interface PageSpeedReport {
   /** ISO calendar date of the supplied reports (YYYY-MM-DD). */
   testedAt: string;
   mobile: PageSpeedDeviceScores;
   desktop: PageSpeedDeviceScores;
+  /** Historical scores, present only for projects with a documented baseline. */
+  previousScores?: PageSpeedPreviousScore[];
 }
 
 export interface Project {
@@ -239,6 +254,12 @@ export const technologiesData: Technology[] = [
     category: "backend",
     icon: "🚀",
   },
+  //   {
+  //     id: "tech-004",
+  //     name: "FastAPI",
+  //     category: "backend",
+  //     icon: "⚡",
+  //   },
 
   // Database
   {
@@ -259,6 +280,12 @@ export const technologiesData: Technology[] = [
     category: "database",
     icon: "💾",
   },
+  //   {
+  //     id: "tech-008",
+  //     name: "Elasticsearch",
+  //     category: "database",
+  //     icon: "🔍",
+  //   },
 
   // APIs
   {
@@ -267,31 +294,63 @@ export const technologiesData: Technology[] = [
     category: "api",
     icon: "🔗",
   },
+  //   {
+  //     id: "tech-010",
+  //     name: "GraphQL",
+  //     category: "api",
+  //     icon: "📊",
+  //   },
+  //   {
+  //     id: "tech-011",
+  //     name: "gRPC",
+  //     category: "api",
+  //     icon: "📡",
+  //   },
+
+  // DevOps
+  {
+    id: "tech-012",
+    name: "Docker",
+    category: "devops",
+    icon: "🐳",
+  },
+  {
+    id: "tech-013",
+    name: "Kubernetes",
+    category: "devops",
+    icon: "☸️",
+  },
+  {
+    id: "tech-014",
+    name: "AWS",
+    category: "devops",
+    icon: "☁️",
+  },
+  {
+    id: "tech-015",
+    name: "CI/CD (GitHub Actions)",
+    category: "devops",
+    icon: "⚙️",
+  },
 
   // Tools
   {
-    id: "tech-008",
+    id: "tech-016",
     name: "Prisma",
     category: "tools",
     icon: "🔧",
   },
   {
-    id: "tech-009",
+    id: "tech-017",
     name: "Git",
     category: "tools",
     icon: "📦",
   },
   {
-    id: "tech-010",
+    id: "tech-018",
     name: "Swagger",
     category: "tools",
     icon: "📊",
-  },
-  {
-    id: "tech-011",
-    name: "N8N",
-    category: "tools",
-    icon: "⚙️",
   },
 ];
 
@@ -456,6 +515,12 @@ export const projectsData: Project[] = [
         seo: 100,
         agenticNavigation: { passed: 2, total: 2 },
       },
+      previousScores: [
+        { metric: "performance", device: "mobile", score: 69 },
+        { metric: "performance", device: "desktop", score: 81 },
+        { metric: "accessibility", device: "unspecified", score: 60 },
+        { metric: "seo", device: "unspecified", score: 75 },
+      ],
     },
   },
   {
@@ -532,6 +597,23 @@ export const projectsData: Project[] = [
     demoUrl: "https://joaoac05.github.io/DecorColors/",
     previewImage: "images/decorcolors.webp",
     interactive: true,
+    pageSpeed: {
+      testedAt: "2026-12-27",
+      mobile: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        agenticNavigation: { passed: 2, total: 2 },
+      },
+      desktop: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        agenticNavigation: { passed: 2, total: 2 },
+      },
+    },
   },
   {
     id: "minhadoc",

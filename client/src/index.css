@@ -1171,6 +1171,39 @@ select {
   font-size: 0.82rem;
   line-height: 1.6;
 }
+/* Historical PageSpeed comparison */
+.pagespeed-comparison {
+  margin-top: 28px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.pagespeed-comparison h3 {
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+}
+.pagespeed-comparison > p:not(.pagespeed-note) {
+  font-size: 0.9rem;
+  margin-bottom: 18px;
+}
+.pagespeed-comparison-table {
+  font-variant-numeric: tabular-nums;
+}
+.pagespeed-comparison-table th:first-child {
+  width: 43%;
+}
+.pagespeed-comparison-device {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+.pagespeed-change--positive {
+  color: var(--green);
+}
+.pagespeed-change--negative {
+  color: var(--ink);
+}
 .detail-next {
   display: flex;
   justify-content: space-between;
