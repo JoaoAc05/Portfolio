@@ -253,8 +253,8 @@ export default function PageSpeedMetrics({
       <p id="pagespeed-note" className="pagespeed-note">
         {tr(
           locale,
-          "Results from Google PageSpeed Insights diagnostic tests shared by the portfolio owner. No real-user experience data was available in the supplied reports. Scores may vary between test runs.",
-          "Resultados dos testes de diagnóstico do Google PageSpeed Insights fornecidos pelo autor do portfólio. Os relatórios disponibilizados não apresentavam dados de experiência de usuários reais. As pontuações podem variar entre novas medições."
+          "Results from Google PageSpeed Insights diagnostic tests.",
+          "Resultados dos testes de diagnóstico do Google PageSpeed Insights."
         )}
       </p>
 
