@@ -13,7 +13,19 @@ for (const page of pages) {
   const html = await readFile(resolve(out, url.slice(1), "index.html"), "utf8");
   assert.equal((html.match(/<h1(?:\s|>)/g) || []).length, 1, url);
   assert(html.includes("data-route="), url);
-  assert(html.includes('rel="canonical" href="' + domain + url + '"'), url);
+  // Keep the SEO check strict, while reporting the actual and expected URLs.
+  const canonicalLinks = [...html.matchAll(/<link\b[^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter(tag => /\brel\s*=\s*["']canonical["']/i.test(tag));
+  assert.equal(
+    canonicalLinks.length,
+    1,
+    "Expected exactly one canonical link: " + url
+  );
+  const canonicalHref = canonicalLinks[0].match(
+    /\bhref\s*=\s*["']([^"']+)["']/i
+  )?.[1];
+  assert.equal(canonicalHref, domain + url, "Incorrect canonical URL: " + url);
   assert(
     html.includes('hreflang="pt-BR"') && html.includes('hreflang="en"'),
     url

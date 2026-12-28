@@ -11,6 +11,10 @@ const domain = "https://joaoac.com.br";
 const base = normalizeBase(process.env.BASE_PATH || "/");
 const out = resolve("dist");
 const template = await readFile(resolve(out, "index.html"), "utf8");
+const headClosingTag = /<\/head\s*>/i;
+if (!headClosingTag.test(template)) {
+  throw new Error("The HTML template must contain a closing </head> tag.");
+}
 const esc = s =>
   String(s)
     .replaceAll("&", "&amp;")
@@ -63,21 +67,26 @@ function make(page, { root = false, notfound = false } = {}) {
       JSON.stringify(base) +
       '+l+"/"+location.search+location.hash)}catch(e){}})()</script>'
     : "";
-  return template
-    .replace(
-      '<html lang="en">',
-      '<html lang="' + (page.locale === "pt" ? "pt-BR" : "en") + '">'
-    )
-    .replace("<!--app-meta-->", meta + detect)
-    .replace(
-      '<div id="root"></div>',
-      () =>
-        '<div id="root" data-route="' +
-        esc(JSON.stringify(page)) +
-        '">' +
-        render(page) +
-        "</div>"
-    );
+  return (
+    template
+      .replace(
+        '<html lang="en">',
+        '<html lang="' + (page.locale === "pt" ? "pt-BR" : "en") + '">'
+      )
+      // The optional marker may be removed during an HTML edit.
+      // Always inject the generated metadata inside the head instead.
+      .replace(/<!--\s*app-meta\s*-->/gi, "")
+      .replace(headClosingTag, closingTag => meta + detect + "\n" + closingTag)
+      .replace(
+        '<div id="root"></div>',
+        () =>
+          '<div id="root" data-route="' +
+          esc(JSON.stringify(page)) +
+          '">' +
+          render(page) +
+          "</div>"
+      )
+  );
 }
 async function emit(relative, content) {
   const path = resolve(out, relative);

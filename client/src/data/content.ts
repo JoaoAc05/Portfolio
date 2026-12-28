@@ -126,7 +126,6 @@ export interface Article {
   englishAbstract?: string;
 }
 
-
 // ============================================
 // EDUCATION DATA
 // ============================================
