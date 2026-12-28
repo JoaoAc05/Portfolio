@@ -1,3 +1,15 @@
+/**
+ * Content Data Structure for João Cordeiro Portfolio
+ *
+ * This file centralizes all portfolio content (education, experience, projects, technologies)
+ * to allow easy updates without touching component code.
+ *
+ * Design Philosophy: Minimalismo Corporativo Elegante
+ * - Clear, professional language
+ * - Focus on technical depth and achievements
+ * - Emphasis on backend, APIs, and database expertise
+ */
+
 export interface Education {
   id: string;
   startDate: string;
@@ -38,6 +50,10 @@ export interface Technology {
 
 export type ProjectCategory = "backend" | "web" | "education" | "innovation";
 
+/**
+ * Scores reported by PageSpeed Insights for a single device profile.
+ * The first four categories use a 0–100 scale; agentic navigation is a ratio.
+ */
 export interface PageSpeedDeviceScores {
   performance: number;
   accessibility: number;
@@ -54,16 +70,20 @@ export type PageSpeedNumericMetric = Exclude<
   "agenticNavigation"
 >;
 
+/** A recorded score from the previous version of an existing website. */
 export interface PageSpeedPreviousScore {
   metric: PageSpeedNumericMetric;
+  /** Preserve an unknown device profile rather than inferring one. */
   device: "mobile" | "desktop" | "unspecified";
   score: number;
 }
 
 export interface PageSpeedReport {
+  /** ISO calendar date of the supplied reports (YYYY-MM-DD). */
   testedAt: string;
   mobile: PageSpeedDeviceScores;
   desktop: PageSpeedDeviceScores;
+  /** Historical scores, present only for projects with a documented baseline. */
   previousScores?: PageSpeedPreviousScore[];
 }
 
@@ -106,6 +126,11 @@ export interface Article {
   englishAbstract?: string;
 }
 
+
+// ============================================
+// EDUCATION DATA
+// ============================================
+
 export const educationData: Education[] = [
   {
     id: "edu-001",
@@ -141,6 +166,10 @@ export const complementaryEducationData: ComplementaryEducation[] = [
     completionDate: "2022-2023",
   },
 ];
+
+// ============================================
+// PROFESSIONAL EXPERIENCE DATA
+// ============================================
 
 export const professionalExperienceData: ProfessionalExperience[] = [
   {
@@ -202,6 +231,10 @@ export const professionalExperienceData: ProfessionalExperience[] = [
   },
 ];
 
+// ============================================
+// TECHNOLOGIES DATA
+// ============================================
+
 export const technologiesData: Technology[] = [
   // Backend
   {
@@ -222,6 +255,12 @@ export const technologiesData: Technology[] = [
     category: "backend",
     icon: "🚀",
   },
+  //   {
+  //     id: "tech-004",
+  //     name: "FastAPI",
+  //     category: "backend",
+  //     icon: "⚡",
+  //   },
 
   // Database
   {
@@ -242,6 +281,12 @@ export const technologiesData: Technology[] = [
     category: "database",
     icon: "💾",
   },
+  //   {
+  //     id: "tech-008",
+  //     name: "Elasticsearch",
+  //     category: "database",
+  //     icon: "🔍",
+  //   },
 
   // APIs
   {
@@ -250,27 +295,69 @@ export const technologiesData: Technology[] = [
     category: "api",
     icon: "🔗",
   },
+  //   {
+  //     id: "tech-010",
+  //     name: "GraphQL",
+  //     category: "api",
+  //     icon: "📊",
+  //   },
+  //   {
+  //     id: "tech-011",
+  //     name: "gRPC",
+  //     category: "api",
+  //     icon: "📡",
+  //   },
+
+  // DevOps
+  {
+    id: "tech-012",
+    name: "Docker",
+    category: "devops",
+    icon: "🐳",
+  },
+  {
+    id: "tech-013",
+    name: "Kubernetes",
+    category: "devops",
+    icon: "☸️",
+  },
+  {
+    id: "tech-014",
+    name: "AWS",
+    category: "devops",
+    icon: "☁️",
+  },
+  {
+    id: "tech-015",
+    name: "CI/CD (GitHub Actions)",
+    category: "devops",
+    icon: "⚙️",
+  },
 
   // Tools
   {
-    id: "tech-008",
+    id: "tech-016",
     name: "Prisma",
     category: "tools",
     icon: "🔧",
   },
   {
-    id: "tech-009",
+    id: "tech-017",
     name: "Git",
     category: "tools",
     icon: "📦",
   },
   {
-    id: "tech-010",
+    id: "tech-018",
     name: "Swagger",
     category: "tools",
     icon: "📊",
   },
 ];
+
+// ============================================
+// PROJECTS DATA
+// ============================================
 
 export const projectsData: Project[] = [
   {
@@ -397,20 +484,20 @@ export const projectsData: Project[] = [
       "Um site institucional responsivo, com navegação por serviços, conteúdo informativo, integração de mapa e WhatsApp, logomarca e premiações com demonstrações tridimensionais.",
     technicalChallenges: [
       "Preservar o reconhecimento da identidade visual original.",
-      "Organizar o conteúdo e melhorar a indexação e acessibilidade.",
+      "Sincronizar interações 3D e rolagem com alternativas acessíveis.",
       "Sincronizar interações 3D e rolagem com alternativas acessíveis.",
       "Melhoria de performance do SEO.",
     ],
     learnings: [
-      "Primeiro contato com o aperfeiçoamento de SEO de um site.",
       "Equilibrar experiência visual, acessibilidade e desempenho.",
+      "Primeiro contato com o aperfeiçoamento de SEO de um site.",
       "Avaliar a experiência por métricas, não apenas por aparência.",
     ],
     technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Actions", "SEO"],
     status: "completed",
     isFeatured: true,
     repositoryUrl: "https://github.com/JoaoAc05/Orcontec",
-    demoUrl: "https://orcontecweb.com.br/",
+    demoUrl: "https://orcontecweb.com.br",
     previewImage: "images/orcontec.webp",
     interactive: true,
     pageSpeed: {
@@ -496,12 +583,13 @@ export const projectsData: Project[] = [
       "Catálogo de cores pesquisável, interações tridimensionais e um simulador de pintura com prévia de tonalidades, opção de imagem local e indicação de que as cores da tela são aproximadas.",
     technicalChallenges: [
       "Combinar elementos visuais imersivos com a navegação e a rolagem.",
-      "Construir uma experiência de simulação intuitiva e responsiva.",
       "Organizar um catálogo de linhas e cores.",
+      "Construir uma experiência de simulação intuitiva e responsiva.",
     ],
     learnings: [
       "Utilizar da computação gráfica para fazer um simulador.",
       "Aproximar a experiência institucional da necessidade real do cliente.",
+      "Automatizar deploy e manutenção de SEO.",
     ],
     technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Actions"],
     status: "completed",
@@ -553,6 +641,10 @@ export const projectsData: Project[] = [
   },
 ];
 
+// ============================================
+// PROFESSIONAL PHILOSOPHY
+// ============================================
+
 export const professionalPhilosophy = {
   focus:
     "Desenvolvimento de sistemas e soluções tecnológicas, com foco na análise de processos, identificação de oportunidades de melhoria e aplicação da tecnologia às necessidades dos usuários e negócios.",
@@ -567,6 +659,10 @@ export const professionalPhilosophy = {
     "Compartilhamento de conhecimento",
   ],
 };
+
+// ============================================
+// ARTICLES AND TECHNICAL DISCUSSIONS DATA
+// ============================================
 
 export const articlesData: Article[] = [
   {
