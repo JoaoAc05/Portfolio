@@ -106,7 +106,6 @@ export interface Article {
   englishAbstract?: string;
 }
 
-
 export const educationData: Education[] = [
   {
     id: "edu-001",
@@ -134,7 +133,6 @@ export const educationData: Education[] = [
   },
 ];
 
-
 export const complementaryEducationData: ComplementaryEducation[] = [
   {
     id: "comp-001",
@@ -143,7 +141,6 @@ export const complementaryEducationData: ComplementaryEducation[] = [
     completionDate: "2022-2023",
   },
 ];
-
 
 export const professionalExperienceData: ProfessionalExperience[] = [
   {
@@ -570,7 +567,6 @@ export const professionalPhilosophy = {
     "Compartilhamento de conhecimento",
   ],
 };
-
 
 export const articlesData: Article[] = [
   {
