@@ -42,6 +42,39 @@ for (const page of pages) {
     url
   );
 
+  if (page.kind === "home") {
+    const featured = [...html.matchAll(/data-project-id="([^"]+)"/g)].map(
+      ([, id]) => id
+    );
+    assert.deepEqual(
+      featured,
+      ["marcelandia-digital", "decorcolors", "orcontec"],
+      "Incorrect home project selection or order: " + url
+    );
+  }
+
+  if (page.kind === "projects") {
+    const digitalSection = html.match(
+      /<section class="project-category">(?:(?!<\/section>)[\s\S])*?data-digital-carousel=""[\s\S]*?<\/section>/
+    )?.[0];
+    assert(digitalSection, "Missing digital experiences carousel: " + url);
+    const digitalProjects = [
+      ...digitalSection.matchAll(/data-project-id="([^"]+)"/g),
+    ].map(([, id]) => id);
+    assert.equal(
+      digitalProjects[0],
+      "marcelandia-digital",
+      "Marcelândia Digital must be first: " + url
+    );
+    assert.deepEqual(
+      digitalProjects,
+      projectsData.filter(project => project.category === "web").map(p => p.id),
+      "Missing or reordered digital projects: " + url
+    );
+    assert(digitalProjects.includes("doce-sabor"), url);
+    assert(!digitalSection.includes('class="project-grid"'), url);
+  }
+
   if (page.kind === "education") {
     assert(
       !html.includes(otherCountry),
@@ -151,5 +184,5 @@ await access(resolve(out, ".nojekyll"));
 console.log(
   "Verified " +
     pages.length +
-    " localized pages, metadata, internal links, sitemap, localized footer, PageSpeed reports and historical comparisons."
+    " localized pages, metadata, internal links, sitemap, localized footer, project selection, digital carousel, PageSpeed reports and historical comparisons."
 );

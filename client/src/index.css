@@ -464,6 +464,119 @@ h3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+/* Digital experiences: a single horizontal row, independent of the other grids. */
+.digital-carousel {
+  --carousel-gap: 20px;
+  --carousel-per-view: 3;
+  min-width: 0;
+  margin-bottom: 35px;
+}
+.digital-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: var(--carousel-gap);
+  overflow-x: auto;
+  padding-block: 5px 10px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.digital-carousel-track:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.digital-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.digital-carousel-slide {
+  flex: 0 0
+    calc(
+      (100% - (var(--carousel-per-view) - 1) * var(--carousel-gap)) /
+        var(--carousel-per-view)
+    );
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.digital-carousel-slide .project-card {
+  width: 100%;
+}
+.digital-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+.digital-carousel-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+.digital-carousel-arrow:not(:disabled):hover {
+  border-color: var(--accent);
+  background: var(--bg);
+}
+.digital-carousel-arrow:disabled {
+  color: var(--muted);
+  opacity: 0.45;
+  cursor: default;
+}
+.digital-carousel-pagination {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+.digital-carousel-dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.digital-carousel-dot {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.digital-carousel-dot::before {
+  content: "";
+  display: block;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--muted);
+  border-radius: 50%;
+  background: transparent;
+}
+.digital-carousel-dot[aria-current="true"]::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  transform: scale(1.2);
+}
+.digital-carousel-dot:hover::before {
+  border-color: var(--accent);
+}
+.digital-carousel-range {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
 .project-card {
   display: flex;
   flex-direction: column;
@@ -1601,6 +1714,9 @@ select {
   .area p {
     font-size: 0.83rem;
   }
+  .digital-carousel {
+    --carousel-per-view: 2;
+  }
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1717,6 +1833,14 @@ select {
   }
   .work-subhead.second {
     margin-top: 31px;
+  }
+  .digital-carousel {
+    --carousel-per-view: 1;
+    --carousel-gap: 16px;
+    margin-bottom: 22px;
+  }
+  .digital-carousel-controls {
+    gap: 10px;
   }
   .project-grid,
   .article-grid,

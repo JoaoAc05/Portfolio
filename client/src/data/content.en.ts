@@ -103,6 +103,28 @@ export const projectsEnglish: Record<string, ProjectTranslation> = {
       "Error handling and user feedback.",
     ],
   },
+  "marcelandia-digital": {
+    title: "Marcelândia Digital",
+    shortDescription:
+      "An interactive 3D virtual city connecting local businesses, public services and visitors.",
+    description:
+      "A digital presence platform for Marcelândia, Mato Grosso, designed as a three-dimensional virtual city. The initiative brings local businesses and public services together in an explorable environment, with access to information, websites and contact channels. The city is an illustrative map, not a geographical representation.",
+    problemSolved:
+      "Make local businesses and services easier to discover through an integrated digital showcase that supports local commerce and expands opportunities for an online presence.",
+    solution:
+      "An interactive 3D city with business buildings, a searchable directory, sector filters, day and night modes, an exploration journey, advertising spaces and links to customer service channels.",
+    technicalChallenges: [
+      "Organize the city, plots and building interactions in an extensible way.",
+      "Adapt three-dimensional navigation to mobile and desktop devices.",
+      "Connect business and public service information to elements of the city.",
+      "Balance an immersive experience with accessibility and performance.",
+    ],
+    learnings: [
+      "Turn a local innovation concept into an explorable digital experience.",
+      "Combine computer graphics, information organization and user experience.",
+      "Structure a platform that can grow with new businesses and services.",
+    ],
+  },
   orcontec: {
     title: "Orcontec",
     shortDescription:
@@ -165,6 +187,28 @@ export const projectsEnglish: Record<string, ProjectTranslation> = {
       "Translate physical product characteristics into digital interactions.",
       "Connect an institutional website with real customer needs.",
       "Automate deployment and SEO maintenance.",
+    ],
+  },
+  "doce-sabor": {
+    title: "Doce Sabor",
+    shortDescription:
+      "A landing page for an artisan confectionery, with an interactive catalogue, order basket and WhatsApp quotations.",
+    description:
+      "A digital experience for Doce Sabor, an artisan confectionery in Marcelândia, Mato Grosso. The landing page showcases fine sweets, cakes and desserts, lets visitors browse products by category and collects their selections in a basket for requesting a quote.",
+    problemSolved:
+      "Organize the product showcase and simplify customized order enquiries while respecting the requirements of artisan production.",
+    solution:
+      "A responsive website with a 3D composition, searchable catalogue, dietary restriction filters, product customization and an order basket that generates a WhatsApp enquiry without online payment.",
+    technicalChallenges: [
+      "Structure the catalogue by product categories and characteristics.",
+      "Apply minimum quantities and quantity increments to made-to-order sweets.",
+      "Manage basket selections and generate quotation messages.",
+      "Balance imagery, three-dimensional interaction, accessibility and performance.",
+    ],
+    learnings: [
+      "Translate business rules into interface controls and validations.",
+      "Organize customized catalogues to support customer decisions.",
+      "Optimize a visual and functional experience using Google PageSpeed Insights metrics.",
     ],
   },
   minhadoc: {

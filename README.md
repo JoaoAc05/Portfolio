@@ -55,6 +55,8 @@ Open the address displayed by Vite. The default production base is `/`. To simul
 - `client/public/images/`: optimized original portrait and screenshots of landing pages.
 - `scripts/prerender.mjs`: generates all localized routes, sitemap, metadata and legacy aliases. Project and article IDs remain stable.
 
+The order of projects in `projectsData` determines their order within each category. Set `isFeatured: true` for the projects to display on the home page. Projects in the `web` category appear in a responsive horizontal carousel on the projects page; other categories retain their grids.
+
 For landing pages, update `demoUrl` to the company's eventual own domain. For projects with a separate published application, set `demoUrl` to the final subdomain and `repositoryUrl` to the repository, if public. An interactive preview embeds the live website only after activation; if the external host blocks framing or navigation, the original-site link remains available.
 
 For scientific publications, set `type: "article"`, `originalLanguage: "pt"` or `"en"`, `englishAbstract`, and the source text in `content`. The manuscript body remains in the original language in both locale routes. The English abstract will be displayed in the English summary and can be shown on the Portuguese page. Add optional translated metadata in `content.en.ts`. For general technical discussions use `type: "discussion"` and supply a full English translation.

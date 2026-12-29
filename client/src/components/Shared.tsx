@@ -188,7 +188,7 @@ export function ProjectCard({
   locale: Locale;
 }) {
   return (
-    <article className="project-card">
+    <article className="project-card" data-project-id={project.id}>
       <a
         className="project-card-image"
         href={href(locale, "project", project.id)}

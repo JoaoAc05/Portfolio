@@ -7,6 +7,7 @@ import {
   type Locale,
 } from "../data/localized";
 import { PageIntro, ProjectCard } from "../components/Shared";
+import DigitalProjectsCarousel from "../components/DigitalProjectsCarousel";
 import type { ProjectCategory, Project } from "../data/content";
 
 export default function Projetos({ locale }: { locale: Locale }) {
@@ -111,11 +112,19 @@ export default function Projetos({ locale }: { locale: Locale }) {
                 <div className="work-subhead">
                   <h2>{categoryName(locale, cat)}</h2>
                 </div>
-                <div className="project-grid">
-                  {items.map(p => (
-                    <ProjectCard key={p.id} project={p} locale={locale} />
-                  ))}
-                </div>
+                {cat === "web" ? (
+                  <DigitalProjectsCarousel
+                    key={items.map(project => project.id).join("|")}
+                    projects={items}
+                    locale={locale}
+                  />
+                ) : (
+                  <div className="project-grid">
+                    {items.map(p => (
+                      <ProjectCard key={p.id} project={p} locale={locale} />
+                    ))}
+                  </div>
+                )}
               </section>
             )
           );

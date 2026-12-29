@@ -385,7 +385,7 @@ export const projectsData: Project[] = [
     ],
     technologies: ["Node.js", "Prisma", "PostgreSQL", "Swagger"],
     status: "completed",
-    isFeatured: true,
+    isFeatured: false,
     repositoryUrl: "https://github.com/JoaoAc05/Automatizacao-Chamada",
     demoUrl: "https://automatizacao-chamada.onrender.com/docs/#/",
   },
@@ -412,7 +412,7 @@ export const projectsData: Project[] = [
     ],
     technologies: ["Python", "Vercel"],
     status: "completed",
-    isFeatured: true,
+    isFeatured: false,
     repositoryUrl: "https://github.com/JoaoAc05/Cambio",
   },
   {
@@ -439,7 +439,7 @@ export const projectsData: Project[] = [
     ],
     technologies: ["JavaScript", "N8N", "Discord API"],
     status: "completed",
-    isFeatured: true,
+    isFeatured: false,
     repositoryUrl: "https://github.com/JoaoAc05/Discord-BOT",
   },
   {
@@ -465,10 +465,87 @@ export const projectsData: Project[] = [
     ],
     technologies: ["HTML", "CSS", "JavaScript", "Vite"],
     status: "completed",
-    isFeatured: true,
+    isFeatured: false,
     repositoryUrl: "https://github.com/JoaoAc05/Class-Arena",
   },
 
+  {
+    id: "marcelandia-digital",
+    category: "web",
+    title: "Marcelândia Digital",
+    shortDescription:
+      "Cidade virtual 3D que conecta empresas locais, serviços públicos e visitantes em uma experiência interativa.",
+    description:
+      "Plataforma de presença digital para Marcelândia, Mato Grosso, concebida como uma cidade virtual tridimensional. A iniciativa reúne negócios locais e serviços públicos em um ambiente explorável, com acesso a informações, sites e canais de contato. O mapa é ilustrativo, não uma representação geográfica.",
+    problemSolved:
+      "Facilitar a descoberta de empreendimentos e serviços locais, oferecendo uma vitrine digital integrada que valorize o comércio e amplie as possibilidades de presença online.",
+    solution:
+      "Cidade 3D interativa com edifícios de empresas, catálogo pesquisável, filtros por setor, modos dia e noite, percurso de exploração, espaços publicitários e direcionamento aos canais de atendimento.",
+    technicalChallenges: [
+      "Organizar a cidade, os lotes e as interações dos edifícios de forma extensível.",
+      "Adaptar a navegação tridimensional a dispositivos móveis e computadores.",
+      "Integrar informações de empresas e serviços públicos aos elementos da cidade.",
+      "Equilibrar a experiência imersiva, a acessibilidade e o desempenho.",
+    ],
+    learnings: [
+      "Transformar uma proposta de inovação local em uma experiência digital navegável.",
+      "Combinar computação gráfica, organização de informações e experiência do usuário.",
+      "Estruturar uma plataforma que possa evoluir com novos empreendimentos e serviços.",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Pages"],
+    status: "completed",
+    isFeatured: true,
+    repositoryUrl: "https://github.com/JoaoAc05/MarcelandiaDigital",
+    demoUrl: "https://marcelandia.joaoac.com.br/",
+    previewImage: "images/marcelandia-digital.webp",
+    interactive: true,
+  },
+  {
+    id: "decorcolors",
+    category: "web",
+    title: "DecorColors",
+    shortDescription:
+      "Experiência visual para tintas e revestimentos, com catálogo e simulador de pintura.",
+    description:
+      "Site institucional para a Decor Colors Marcelândia. A experiência apresenta cores e acabamentos, com um simulador que permite experimentar tonalidades em uma sala de exemplo ou em uma imagem escolhida pelo visitante.",
+    problemSolved:
+      "Ajudar o cliente a visualizar as possibilidades de cores e revestimentos antes de entrar em contato com a loja.",
+    solution:
+      "Catálogo de cores pesquisável, interações tridimensionais e um simulador de pintura com prévia de tonalidades, opção de imagem local e indicação de que as cores da tela são aproximadas.",
+    technicalChallenges: [
+      "Combinar elementos visuais imersivos com a navegação e a rolagem.",
+      "Organizar um catálogo de linhas e cores.",
+      "Construir uma experiência de simulação intuitiva e responsiva.",
+    ],
+    learnings: [
+      "Utilizar da computação gráfica para fazer um simulador.",
+      "Aproximar a experiência institucional da necessidade real do cliente.",
+      "Automatizar deploy e manutenção de SEO.",
+    ],
+    technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Actions"],
+    status: "completed",
+    isFeatured: true,
+    demoUrl: "https://joaoac05.github.io/DecorColors/",
+    previewImage: "images/decorcolors.webp",
+    interactive: true,
+    pageSpeed: {
+      testedAt: "2026-12-27",
+      mobile: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        agenticNavigation: { passed: 2, total: 2 },
+      },
+      desktop: {
+        performance: 100,
+        accessibility: 100,
+        bestPractices: 100,
+        seo: 100,
+        agenticNavigation: { passed: 2, total: 2 },
+      },
+    },
+  },
   {
     id: "orcontec",
     category: "web",
@@ -546,7 +623,7 @@ export const projectsData: Project[] = [
     ],
     technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Pages"],
     status: "completed",
-    isFeatured: true,
+    isFeatured: false,
     demoUrl: "https://joaoac05.github.io/Serigraff/",
     previewImage: "images/serigraff.webp",
     interactive: true,
@@ -569,35 +646,36 @@ export const projectsData: Project[] = [
     },
   },
   {
-    id: "decorcolors",
+    id: "doce-sabor",
     category: "web",
-    title: "DecorColors",
+    title: "Doce Sabor",
     shortDescription:
-      "Experiência visual para tintas e revestimentos, com catálogo e simulador de pintura.",
+      "Landing page de confeitaria artesanal com catálogo interativo, cesta de encomendas e orçamento via WhatsApp.",
     description:
-      "Site institucional para a Decor Colors Marcelândia. A experiência apresenta cores e acabamentos, com um simulador que permite experimentar tonalidades em uma sala de exemplo ou em uma imagem escolhida pelo visitante.",
+      "Experiência digital para a Doce Sabor, confeitaria artesanal de Marcelândia, Mato Grosso. A landing page apresenta doces finos, bolos e sobremesas, permite explorar o catálogo por categorias e reúne os itens escolhidos em uma cesta para solicitar um orçamento.",
     problemSolved:
-      "Ajudar o cliente a visualizar as possibilidades de cores e revestimentos antes de entrar em contato com a loja.",
+      "Organizar a apresentação dos produtos e simplificar a solicitação de encomendas personalizadas, respeitando os requisitos de produção artesanal.",
     solution:
-      "Catálogo de cores pesquisável, interações tridimensionais e um simulador de pintura com prévia de tonalidades, opção de imagem local e indicação de que as cores da tela são aproximadas.",
+      "Site responsivo com composição 3D, catálogo pesquisável, filtros por restrições alimentares, personalização de itens e cesta de encomendas com geração de mensagem para o WhatsApp, sem pagamento online.",
     technicalChallenges: [
-      "Combinar elementos visuais imersivos com a navegação e a rolagem.",
-      "Organizar um catálogo de linhas e cores.",
-      "Construir uma experiência de simulação intuitiva e responsiva.",
+      "Estruturar o catálogo por categorias e características dos produtos.",
+      "Aplicar regras de quantidade mínima e incrementos para os doces sob encomenda.",
+      "Gerenciar a composição da cesta e a geração da mensagem de orçamento.",
+      "Equilibrar imagens, interação tridimensional, acessibilidade e desempenho.",
     ],
     learnings: [
-      "Utilizar da computação gráfica para fazer um simulador.",
-      "Aproximar a experiência institucional da necessidade real do cliente.",
-      "Automatizar deploy e manutenção de SEO.",
+      "Converter regras de negócio em controles e validações de interface.",
+      "Organizar catálogos personalizados para facilitar a decisão do cliente.",
+      "Otimizar uma experiência visual e funcional com métricas do Google PageSpeed Insights.",
     ],
-    technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Actions"],
+    technologies: ["HTML", "CSS", "JavaScript", "3D", "GitHub Pages"],
     status: "completed",
-    isFeatured: true,
-    demoUrl: "https://joaoac05.github.io/DecorColors/",
-    previewImage: "images/decorcolors.webp",
+    isFeatured: false,
+    demoUrl: "https://joaoac05.github.io/DoceSabor/",
+    previewImage: "images/doce-sabor.webp",
     interactive: true,
     pageSpeed: {
-      testedAt: "2026-12-27",
+      testedAt: "2026-12-29",
       mobile: {
         performance: 100,
         accessibility: 100,
