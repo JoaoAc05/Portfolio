@@ -73,8 +73,8 @@ function ComparisonRow({
         ? tr(locale, "Desktop", "Computador")
         : tr(
             locale,
-            "Previous device not recorded",
-            "Dispositivo anterior não registrado"
+            "",
+            ""
           );
 
   return (

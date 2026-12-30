@@ -23,7 +23,11 @@ import {
 
 export default function Home({ locale }: { locale: Locale }) {
   const projects = getProjects(locale);
-  const featured = projects.filter(project => project.isFeatured);
+  const web = projects.filter(p => p.category === "web" && p.isFeatured);
+  const technical = ["proj-001", "proj-003", "proj-004"].flatMap(id =>
+    projects.filter(p => p.id === id)
+  );
+  // const featured = projects.filter(project => project.isFeatured);
   const education = getEducation(locale);
   const articles = getArticles(locale);
   const areas = [
@@ -155,9 +159,25 @@ export default function Home({ locale }: { locale: Locale }) {
                 "Sites · 3D interativo · Presença digital"
               )}
             </span>
+            
           </div>
           <div className="project-grid">
-            {featured.map(p => (
+            {web.map(p => (
+              <ProjectCard key={p.id} project={p} locale={locale} />
+            ))}
+          </div>
+          <div className="work-subhead second">
+            <h3>{tr(locale, "Software & education", "Software e educação")}</h3>
+            <span>
+              {tr(
+                locale,
+                "Backend · Automation · Teaching tools",
+                "Backend · Automação · Ferramentas educacionais"
+              )}
+            </span>
+          </div>
+          <div className="project-grid">
+            {technical.map(p => (
               <ProjectCard key={p.id} project={p} locale={locale} />
             ))}
           </div>
